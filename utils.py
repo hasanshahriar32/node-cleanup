@@ -9,11 +9,11 @@ import subprocess
 import json
 import shutil
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple, Any
 import psutil
 from datetime import datetime
 
-def get_system_info() -> Dict[str, any]:
+def get_system_info() -> Dict[str, Any]:
     """Get system information"""
     try:
         return {

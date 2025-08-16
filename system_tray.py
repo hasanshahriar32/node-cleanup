@@ -14,6 +14,10 @@ try:
     TRAY_AVAILABLE = True
 except ImportError:
     TRAY_AVAILABLE = False
+    pystray = None
+    item = None
+    Image = None
+    ImageDraw = None
     print("Warning: pystray not available. System tray functionality disabled.")
 
 class SystemTrayApp:
@@ -29,6 +33,9 @@ class SystemTrayApp:
     
     def create_icon_image(self):
         """Create simple icon image"""
+        if not TRAY_AVAILABLE or Image is None or ImageDraw is None:
+            return None
+        
         # Create a simple icon - a circle with "N" for Node
         width = 64
         height = 64
@@ -86,6 +93,9 @@ class SystemTrayApp:
     
     def create_menu(self):
         """Create context menu for system tray"""
+        if not TRAY_AVAILABLE or pystray is None or item is None:
+            return None
+        
         return pystray.Menu(
             item('Show', self.show_gui, default=True),
             item('Scan Now', self.perform_scan),
@@ -106,17 +116,19 @@ class SystemTrayApp:
             image = self.create_icon_image()
             menu = self.create_menu()
             
-            self.icon = pystray.Icon(
-                "NodeCleanup",
-                image,
-                "Node.js Cleanup Manager",
-                menu
-            )
+            if pystray is not None:
+                self.icon = pystray.Icon(
+                    "NodeCleanup",
+                    image,
+                    "Node.js Cleanup Manager",
+                    menu
+                )
             
             self.logger.log("System tray started")
             
             # Run the icon (this blocks)
-            self.icon.run()
+            if self.icon is not None:
+                self.icon.run()
             
         except Exception as e:
             self.logger.log(f"Error running system tray: {str(e)}")
@@ -164,6 +176,7 @@ class SimpleTrayApp:
     def show_notification(self, title: str, message: str):
         messagebox.showinfo(title, message)
 
-# Use appropriate tray class based on availability
+# Use appropriate tray class based on availability  
 if not TRAY_AVAILABLE:
-    SystemTrayApp = SimpleTrayApp
+    # Replace SystemTrayApp with SimpleTrayApp when pystray not available
+    globals()['SystemTrayApp'] = SimpleTrayApp

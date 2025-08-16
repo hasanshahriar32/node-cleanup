@@ -7,7 +7,7 @@ import os
 import json
 import time
 from pathlib import Path
-from typing import List, Dict, Tuple
+from typing import List, Dict, Tuple, Optional
 import shutil
 from datetime import datetime, timedelta
 
@@ -102,7 +102,7 @@ class NodeProjectScanner:
         """Set callback for scan progress updates"""
         self.scan_progress_callback = callback
     
-    def scan_directory(self, root_path: str, exclude_paths: List[str] = None) -> List[NodeProject]:
+    def scan_directory(self, root_path: str, exclude_paths: Optional[List[str]] = None) -> List[NodeProject]:
         """Scan directory for Node.js projects"""
         if exclude_paths is None:
             exclude_paths = []
@@ -166,7 +166,7 @@ class NodeProjectScanner:
         
         return drives
     
-    def scan_system(self, exclude_paths: List[str] = None) -> List[NodeProject]:
+    def scan_system(self, exclude_paths: Optional[List[str]] = None) -> List[NodeProject]:
         """Scan entire system for Node.js projects"""
         if exclude_paths is None:
             exclude_paths = [

@@ -6,7 +6,7 @@ Manages periodic scanning and cleanup operations
 import threading
 import time
 from datetime import datetime, timedelta
-from typing import List, Callable
+from typing import List, Callable, Optional
 import schedule
 
 from scanner import NodeProjectScanner, NodeProject
@@ -141,14 +141,16 @@ class CleanupScheduler:
         self.logger.log(f"Scan completed. Found {len(self.scan_results)} projects")
         return self.scan_results
     
-    def get_old_projects(self, age_threshold_days: int = None) -> List[NodeProject]:
+    def get_old_projects(self, age_threshold_days: Optional[int] = None) -> List[NodeProject]:
         """Get projects older than threshold"""
         if age_threshold_days is None:
             config = self.config_manager.get_config()
             age_threshold_days = config.get('age_threshold_days', 30)
         
+        # Ensure age_threshold_days is an int
+        threshold = age_threshold_days if age_threshold_days is not None else 30
         return [project for project in self.scan_results 
-                if project.is_old(age_threshold_days) and project.has_node_modules]
+                if project.is_old(threshold) and project.has_node_modules]
     
     def get_scan_summary(self) -> dict:
         """Get summary of last scan"""
