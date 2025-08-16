@@ -5,8 +5,11 @@ Setuptools setup script for backward compatibility
 from setuptools import setup, find_packages
 
 setup(
-    name="node-cleanup-manager",
-    use_scm_version=True,
     packages=find_packages(),
-    python_requires=">=3.8",
+    entry_points={
+        'console_scripts': [
+            'node-cleanup=node_cleanup.cli:main',
+            'node-cleanup-gui=node_cleanup.app:main',
+        ],
+    },
 )

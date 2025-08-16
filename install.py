@@ -23,30 +23,42 @@ def install_package():
     """Install the package in development mode"""
     print("🔧 Installing Node.js Cleanup Manager...")
     
-    # Install in development mode
-    success, stdout, stderr = run_command("pip install -e .")
+    # Try different installation methods
+    methods = [
+        ("pip install -e .", "development mode"),
+        ("pip install .", "regular install"),
+        ("python setup.py develop", "setup.py develop")
+    ]
     
-    if success:
-        print("✅ Installation successful!")
-        print("\n📋 Available commands:")
-        print("   • node-cleanup scan              - Scan for Node.js projects")
-        print("   • node-cleanup clean             - Clean old projects")
-        print("   • node-cleanup config show       - Show configuration")
-        print("   • node-cleanup config set <key> <value> - Set configuration")
-        print("   • node-cleanup gui               - Start GUI application")
-        print("   • node-cleanup daemon            - Start background daemon")
-        print("   • node-cleanup-gui               - Start GUI directly")
+    for command, description in methods:
+        print(f"\n🔄 Trying {description}: {command}")
+        success, stdout, stderr = run_command(command, check=False)
         
-        print("\n🔍 Example usage:")
-        print("   node-cleanup scan ~/projects    - Scan specific directory")
-        print("   node-cleanup clean --age 60     - Clean projects older than 60 days")
-        print("   node-cleanup config set age_threshold_days 45")
-        
-        return True
-    else:
-        print(f"❌ Installation failed:")
-        print(f"   {stderr}")
-        return False
+        if success:
+            print("✅ Installation successful!")
+            print("\n📋 Available commands:")
+            print("   • node-cleanup scan              - Scan for Node.js projects")
+            print("   • node-cleanup clean             - Clean old projects")
+            print("   • node-cleanup config show       - Show configuration")
+            print("   • node-cleanup config set <key> <value> - Set configuration")
+            print("   • node-cleanup gui               - Start GUI application")
+            print("   • node-cleanup daemon            - Start background daemon")
+            print("   • node-cleanup-gui               - Start GUI directly")
+            
+            print("\n🔍 Example usage:")
+            print("   node-cleanup scan ~/projects    - Scan specific directory")
+            print("   node-cleanup clean --age 60     - Clean projects older than 60 days")
+            print("   node-cleanup config set age_threshold_days 45")
+            
+            return True
+        else:
+            print(f"⚠️  {description} failed: {stderr.strip()}")
+    
+    print("\n❌ All installation methods failed")
+    print("\n🛠️  Manual installation:")
+    print("   1. Install dependencies: pip install schedule psutil pystray pillow")
+    print("   2. Run directly: python -m node_cleanup.cli --help")
+    return False
 
 
 def create_desktop_shortcut():
