@@ -1,21 +1,25 @@
-#!/usr/bin/env python3
 """
-Node.js Project Cleanup Manager
-Main entry point for the application
+Main application module - GUI entry point
 """
 
-import sys
-import threading
 import tkinter as tk
-from tkinter import messagebox
-import os
+import threading
 import signal
+import sys
+from tkinter import messagebox
 
-from gui import NodeCleanupGUI
-from system_tray import SystemTrayApp
-from scheduler import CleanupScheduler
-from config_manager import ConfigManager
-from logger import Logger
+from .core.config_manager import ConfigManager
+from .core.logger import Logger
+from .core.scheduler import CleanupScheduler
+from .core.gui import NodeCleanupGUI
+from .core.system_tray import SystemTrayApp
+
+
+def signal_handler(signum, frame):
+    """Handle Ctrl+C gracefully"""
+    print("\nShutting down...")
+    sys.exit(0)
+
 
 class NodeCleanupApp:
     def __init__(self):
@@ -54,7 +58,7 @@ class NodeCleanupApp:
         except Exception as e:
             self.logger.log(f"Error starting application: {str(e)}")
             messagebox.showerror("Error", f"Failed to start application: {str(e)}")
-            
+    
     def stop(self):
         """Stop the application"""
         self.running = False
@@ -64,11 +68,9 @@ class NodeCleanupApp:
             self.tray_app.stop()
         self.logger.log("Application stopped")
 
-def signal_handler(signum, frame):
-    """Handle system signals for graceful shutdown"""
-    sys.exit(0)
 
-if __name__ == "__main__":
+def main():
+    """Main GUI application entry point"""
     # Handle Ctrl+C gracefully
     signal.signal(signal.SIGINT, signal_handler)
     
@@ -80,3 +82,7 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"Fatal error: {e}")
         sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

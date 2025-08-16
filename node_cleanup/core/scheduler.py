@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from typing import List, Callable, Optional
 import schedule
 
-from scanner import NodeProjectScanner, NodeProject
+from .scanner import NodeProjectScanner, NodeProject
 
 class CleanupScheduler:
     def __init__(self, config_manager, logger):

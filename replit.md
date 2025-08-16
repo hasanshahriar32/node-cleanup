@@ -51,24 +51,88 @@ Handles platform differences through:
 - Platform-specific system integration (Windows vs. Unix-like systems)
 - Graceful degradation when optional dependencies are unavailable
 
+# Installation & Usage
+
+## Installation Options
+
+### 1. Direct Installation (Recommended)
+```bash
+# Install from source
+pip install -e .
+
+# Or run the installer
+python install.py
+```
+
+### 2. Development Setup
+```bash
+# Install dependencies only
+pip install schedule psutil pystray pillow
+
+# Run directly
+python -m node_cleanup.cli --help
+```
+
+## Command Line Usage
+
+### Basic Commands
+```bash
+# Scan for Node.js projects
+node-cleanup scan                    # Scan entire system  
+node-cleanup scan ~/projects        # Scan specific directory
+
+# Clean old projects
+node-cleanup clean                   # Clean projects >30 days old
+node-cleanup clean --age 60          # Clean projects >60 days old
+node-cleanup clean --dry-run         # Preview what would be deleted
+
+# Configuration
+node-cleanup config show            # Show current settings
+node-cleanup config set age_threshold_days 45
+node-cleanup config set auto_cleanup true
+
+# GUI & Daemon
+node-cleanup gui                     # Start GUI application
+node-cleanup daemon                  # Run as background service
+node-cleanup-gui                     # Direct GUI launcher
+```
+
+### Configuration Options
+- `scan_frequency`: hourly, daily, weekly, monthly
+- `age_threshold_days`: Days to consider a project old
+- `auto_cleanup`: Enable automatic cleanup
+- `scan_paths`: Specific directories to scan
+- `exclude_paths`: Directories to skip
+
+## Package Structure
+```
+node_cleanup/
+├── __init__.py           # Package initialization
+├── cli.py               # Command line interface
+├── app.py               # GUI application entry
+└── core/                # Core modules
+    ├── config_manager.py # Configuration handling
+    ├── scanner.py       # Filesystem scanning
+    ├── scheduler.py     # Background tasks
+    ├── gui.py          # Tkinter interface
+    ├── system_tray.py  # System tray integration
+    ├── logger.py       # Logging system
+    └── utils.py        # Utility functions
+```
+
 # External Dependencies
 
 ## Required Python Packages
-- **tkinter**: Built-in GUI framework for the main interface
 - **schedule**: Task scheduling for automated scans
+- **psutil**: System information and process management
+- **pystray**: System tray integration
+- **pillow**: Image processing for tray icons
+
+## Built-in Dependencies
+- **tkinter**: GUI framework (built into Python)
 - **threading**: Background operation support
-- **pathlib/os**: Filesystem operations and path manipulation
+- **pathlib/os**: Filesystem operations
 - **json**: Configuration file handling
-- **datetime**: Time-based operations and age calculations
+- **datetime**: Time-based operations
 
-## Optional Dependencies
-- **pystray**: System tray integration (gracefully degrades if unavailable)
-- **PIL (Pillow)**: Icon creation for system tray
-- **psutil**: System information gathering for enhanced monitoring
-
-## System Integration
-- **File System**: Direct filesystem scanning and manipulation
-- **Operating System**: Platform-specific directory conventions and system tray integration
-- **Process Management**: Background thread coordination and application lifecycle management
-
-The application is designed to work with minimal dependencies, with optional features that enhance functionality when available but don't break core operations when missing.
+The package is designed for easy distribution and installation via pip, with proper entry points for both CLI and GUI usage.

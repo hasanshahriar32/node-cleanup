@@ -9,7 +9,7 @@ import threading
 from datetime import datetime
 from typing import List
 
-from scanner import NodeProject
+from .scanner import NodeProject
 
 class NodeCleanupGUI:
     def __init__(self, root, config_manager, scheduler, logger):

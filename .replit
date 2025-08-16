@@ -16,27 +16,30 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Node Modules Cleaner"
+args = "Node Cleanup CLI"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "desktop_app_test"
+args = "Node Cleanup GUI"
 
 [[workflows.workflow]]
-name = "Node Modules Cleaner"
+name = "Node Cleanup CLI"
 author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "python main.py"
+args = "python -m node_cleanup.cli scan"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "Node Cleanup GUI"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python -m node_cleanup.app"
 
 [workflows.workflow.metadata]
 outputType = "vnc"
-
-[[workflows.workflow]]
-name = "desktop_app_test"
-author = "agent"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "pip install tkinter psutil schedule pystray pillow && python main.py"
